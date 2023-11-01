@@ -5,6 +5,7 @@ import { PrismaService } from '../src/prisma/prisma.service';
 import * as pactum from 'pactum';
 import { AuthDto } from '../src/auth/dto';
 import { EditUserDto } from '../src/user/dto';
+import { CreatePasteDto, EditPasteDto } from '../src/paste/dto';
 
 describe('App e2e', () => {
   let app: INestApplication;
@@ -185,10 +186,69 @@ describe('App e2e', () => {
     });
   });
   describe('Pastes', () => {
-    describe('Create Paste', () => {});
-    describe('Get Pastes', () => {});
-    describe('Get Paste By Id', () => {});
-    describe('Edit Paste By Id', () => {});
-    describe('Delete Paste By Id', () => {});
+    const createPasteDto: CreatePasteDto = {
+      title: 'Test Paste',
+      description: 'How very cool',
+      language: 'html',
+      content: '<h1>Hello World</h1>',
+    };
+    describe('Create Paste', () => {
+      it('should create a paste', () => {
+        return pactum
+          .spec()
+          .post('/pastes')
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .withBody(createPasteDto)
+          .expectStatus(201)
+          .stores('paste_id', 'id');
+      });
+    });
+    describe('Get Paste By Id', () => {
+      it('should get a paste', () => {
+        return pactum
+          .spec()
+          .get('/pastes/$S{paste_id}')
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .expectStatus(200)
+          .expectBodyContains(createPasteDto.title)
+          .expectBodyContains(createPasteDto.description)
+          .expectBodyContains(createPasteDto.language)
+          .expectBodyContains(createPasteDto.content);
+      });
+    });
+    describe('Edit Paste By Id', () => {
+      const editedPasteDto: EditPasteDto = {
+        content: '<h1>I was edited!</h1>',
+      };
+      it('should edit a paste', () => {
+        return pactum
+          .spec()
+          .patch('/pastes/$S{paste_id}')
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .withBody(editedPasteDto)
+          .expectStatus(200)
+          .expectBodyContains(createPasteDto.title)
+          .expectBodyContains(createPasteDto.description)
+          .expectBodyContains(createPasteDto.language)
+          .expectBodyContains(editedPasteDto.content);
+      });
+    });
+    describe('Delete Paste By Id', () => {
+      it('should delete a paste', () => {
+        return pactum
+          .spec()
+          .delete('/pastes/$S{paste_id}')
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .expectStatus(200);
+      });
+    });
   });
 });
