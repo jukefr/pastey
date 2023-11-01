@@ -12,7 +12,7 @@ export class AuthController {
   }
 
   @Post('login')
-  public login() {
-    return this.authService.login();
+  public login(@Body() dto: AuthDto) {
+    return this.authService.login(dto);
   }
 }

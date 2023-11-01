@@ -22,7 +22,6 @@ export class AuthService {
       });
 
       delete user.hash; // ! TODO: remove later
-
       return user;
     } catch (err) {
       // ! Handle duplicate email
@@ -36,5 +35,29 @@ export class AuthService {
     }
   }
 
-  public login() {}
+  public async login(dto: AuthDto) {
+    // find the user
+    const user = await this.prisma.user.findUnique({
+      where: {
+        email: dto.email,
+      },
+    });
+
+    // if not exist throw
+    if (!user) {
+      throw new ForbiddenException('Credentials incorrect.');
+    }
+
+    // compare password
+    const pwMatches = await argon.verify(user.hash, dto.password);
+
+    // if incorrect throw
+    if (!pwMatches) {
+      throw new ForbiddenException('Credentials incorrect.');
+    }
+
+    // send user
+    delete user.hash; // ! TODO: remove later
+    return user;
+  }
 }
