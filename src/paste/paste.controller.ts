@@ -8,6 +8,8 @@ import {
   Post,
   UseGuards,
   Body,
+  HttpCode,
+  HttpStatus,
 } from '@nestjs/common';
 import { JwtGuard } from '../auth/guard';
 import { PasteService } from './paste.service';
@@ -43,6 +45,7 @@ export class PasteController {
   }
 
   @UseGuards(JwtGuard)
+  @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(':id')
   public deletePasteById(
     @GetUser('id') userId: number,

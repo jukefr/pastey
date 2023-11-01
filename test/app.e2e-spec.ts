@@ -356,7 +356,7 @@ describe('App e2e', () => {
           .withHeaders({
             Authorization: 'Bearer $S{access_token}',
           })
-          .expectStatus(200);
+          .expectStatus(204);
       });
     });
   });

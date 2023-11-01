@@ -69,7 +69,7 @@ export class PasteService {
     if (paste.userId !== userId) {
       throw new ForbiddenException('You do not own this paste.');
     }
-    return this.prisma.paste.delete({
+    await this.prisma.paste.delete({
       where: {
         id: pasteId,
       },
