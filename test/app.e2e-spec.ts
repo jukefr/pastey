@@ -204,6 +204,13 @@ describe('App e2e', () => {
       content: '<h1>Hello World</h1>',
     };
     describe('Create Paste', () => {
+      it('should throw if not logged in', () => {
+        return pactum
+          .spec()
+          .post('/pastes')
+          .withBody(createPasteDto)
+          .expectStatus(401);
+      });
       it('should create a paste', () => {
         return pactum
           .spec()
@@ -215,15 +222,11 @@ describe('App e2e', () => {
           .expectStatus(201)
           .stores('paste_id', 'id');
       });
-      it('should throw if not logged in', () => {
-        return pactum
-          .spec()
-          .post('/pastes')
-          .withBody(createPasteDto)
-          .expectStatus(401);
-      });
     });
     describe('Get Paste By Id', () => {
+      it('should throw if it doesnt exist', () => {
+        return pactum.spec().get('/pastes/0').expectStatus(404);
+      });
       it('should get a paste', () => {
         return pactum
           .spec()
@@ -234,14 +237,29 @@ describe('App e2e', () => {
           .expectBodyContains(createPasteDto.language)
           .expectBodyContains(createPasteDto.content);
       });
-      it('should throw if it doesnt exist', () => {
-        return pactum.spec().get('/pastes/0').expectStatus(404);
-      });
     });
     describe('Edit Paste By Id', () => {
       const editedPasteDto: EditPasteDto = {
         content: '<h1>I was edited!</h1>',
       };
+
+      it('should throw if not logged in', () => {
+        return pactum
+          .spec()
+          .patch('/pastes/$S{paste_id}')
+          .withBody(editedPasteDto)
+          .expectStatus(401);
+      });
+      it('should throw if not owned by the user', () => {
+        return pactum
+          .spec()
+          .patch('/pastes/$S{paste_id}')
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token_bis}',
+          })
+          .withBody(editedPasteDto)
+          .expectStatus(403);
+      });
       it('should edit a paste', () => {
         return pactum
           .spec()
@@ -256,23 +274,6 @@ describe('App e2e', () => {
           .expectBodyContains(createPasteDto.language)
           .expectBodyContains(editedPasteDto.content);
       });
-      it('should throw if not logged in', () => {
-        return pactum
-          .spec()
-          .patch('/pastes/$S{paste_id}')
-          .withBody(editedPasteDto)
-          .expectStatus(401);
-      });
-      it('should throw if not owned by the user', () => {
-        return pactum
-          .spec()
-          .patch('/pastes/$S{paste_id}')
-          .withHeaders({
-            Authorization: 'Bearer $S{access_token_bis}',
-          })
-          .withBody(editedPasteDto)
-          .expectStatus(403);
-      });
     });
     describe('Delete Paste By Id', () => {
       it('should throw if not owned by the user', () => {
@@ -283,15 +284,6 @@ describe('App e2e', () => {
             Authorization: 'Bearer $S{access_token_bis}',
           })
           .expectStatus(403);
-      });
-      it('should delete a paste', () => {
-        return pactum
-          .spec()
-          .delete('/pastes/$S{paste_id}')
-          .withHeaders({
-            Authorization: 'Bearer $S{access_token}',
-          })
-          .expectStatus(200);
       });
       it('should throw if the paste does not exist', () => {
         return pactum
@@ -304,6 +296,15 @@ describe('App e2e', () => {
       });
       it('should throw if not logged in', () => {
         return pactum.spec().delete('/pastes/$S{paste_id}').expectStatus(401);
+      });
+      it('should delete a paste', () => {
+        return pactum
+          .spec()
+          .delete('/pastes/$S{paste_id}')
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .expectStatus(200);
       });
     });
   });
