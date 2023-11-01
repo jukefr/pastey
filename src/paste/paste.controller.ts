@@ -23,10 +23,14 @@ export class PasteController {
   public createPaste(
     @GetUser('id') userId: number,
     @Body() dto: CreatePasteDto,
-  ) {}
+  ) {
+    return this.pasteService.createPaste(userId, dto);
+  }
 
   @Get(':id')
-  public getPasteById(@Param('id', ParseIntPipe) pasteId: number) {}
+  public getPasteById(@Param('id', ParseIntPipe) pasteId: number) {
+    return this.pasteService.getPasteById(pasteId);
+  }
 
   @UseGuards(JwtGuard)
   @Patch(':id')
@@ -34,12 +38,16 @@ export class PasteController {
     @GetUser('id') userId: number,
     @Param('id', ParseIntPipe) pasteId: number,
     @Body() dto: EditPasteDto,
-  ) {}
+  ) {
+    return this.pasteService.editPasteById(userId, pasteId, dto);
+  }
 
   @UseGuards(JwtGuard)
   @Delete(':id')
   public deletePasteById(
     @GetUser('id') userId: number,
     @Param('id', ParseIntPipe) pasteId: number,
-  ) {}
+  ) {
+    return this.pasteService.deletePasteById(userId, pasteId);
+  }
 }

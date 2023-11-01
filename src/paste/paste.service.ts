@@ -1,12 +1,13 @@
 import { Injectable } from '@nestjs/common';
+import { CreatePasteDto, EditPasteDto } from './dto';
 
 @Injectable()
 export class PasteService {
-  public getPasteById() {}
+  public createPaste(userId: number, dto: CreatePasteDto) {}
 
-  public createPaste() {}
+  public getPasteById(pasteId: number) {}
 
-  public editPasteById() {}
+  public editPasteById(userId: number, pasteId: number, dto: EditPasteDto) {}
 
-  public deletePasteById() {}
+  public deletePasteById(userId: number, pasteId: number) {}
 }
