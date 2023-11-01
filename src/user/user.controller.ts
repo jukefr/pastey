@@ -3,9 +3,9 @@ import { User } from '@prisma/client';
 import { GetUser } from 'src/auth/decorator';
 import { JwtGuard } from 'src/auth/guard';
 
+@UseGuards(JwtGuard)
 @Controller('users')
 export class UserController {
-  @UseGuards(JwtGuard) // ! name from strategy
   @Get('me')
   getMe(@GetUser() user: Partial<User>) {
     return user;
