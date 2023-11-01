@@ -1,0 +1,3 @@
+### Get me
+GET http://localhost:3000/users/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiZGV2ZWxvcG1lbnRAZXhhbXBsZS5jb20iLCJpYXQiOjE2OTg4NTc2NjcsImV4cCI6MTY5ODg1ODU2N30.oxr_fZfXyq2Q7-YNesYsqWdM_Rx4bcm4-lfe4XyEqQY
