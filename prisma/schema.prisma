@@ -33,7 +33,7 @@ model Paste {
 
   title       String
   description String?
-  language    String
+  language    String?
   content     String
 
   userId Int
