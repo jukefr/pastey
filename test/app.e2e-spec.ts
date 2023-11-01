@@ -211,6 +211,32 @@ describe('App e2e', () => {
           .withBody(createPasteDto)
           .expectStatus(401);
       });
+      it('should throw on bad language passed', () => {
+        return pactum
+          .spec()
+          .post('/pastes')
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .withBody({
+            ...createPasteDto,
+            language: 'i do not exist',
+          })
+          .expectStatus(400);
+      });
+      it('should throw on bad body', () => {
+        return pactum
+          .spec()
+          .post('/pastes')
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .withBody({
+            ...createPasteDto,
+            content: 123,
+          })
+          .expectStatus(400);
+      });
       it('should create a paste', () => {
         return pactum
           .spec()
@@ -259,6 +285,32 @@ describe('App e2e', () => {
           })
           .withBody(editedPasteDto)
           .expectStatus(403);
+      });
+      it('should throw if bad language passed', () => {
+        return pactum
+          .spec()
+          .patch('/pastes/$S{paste_id}')
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .withBody({
+            ...editedPasteDto,
+            language: 'i do not exist',
+          })
+          .expectStatus(400);
+      });
+      it('should throw if bad body', () => {
+        return pactum
+          .spec()
+          .patch('/pastes/$S{paste_id}')
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .withBody({
+            ...editedPasteDto,
+            content: 123,
+          })
+          .expectStatus(400);
       });
       it('should edit a paste', () => {
         return pactum

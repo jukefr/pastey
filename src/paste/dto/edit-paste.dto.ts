@@ -15,6 +15,7 @@ export class EditPasteDto {
   @IsEnum(PasteLanguage)
   public language?: string;
 
+  @IsString()
   @IsNotEmpty()
   @IsOptional()
   public content?: string;
