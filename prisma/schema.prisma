@@ -15,11 +15,15 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  email String
+  email String @unique
   hash  String
 
   firstName String?
   lastName  String?
+
+  pastes Paste[]
+
+  @@map("users")
 }
 
 model Paste {
@@ -31,4 +35,9 @@ model Paste {
   description String?
   language    String
   content     String
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+
+  @@map("pastes")
 }

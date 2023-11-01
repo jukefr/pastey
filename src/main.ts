@@ -4,7 +4,12 @@ import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  app.useGlobalPipes(new ValidationPipe()); // ! For DTOs
+  app.useGlobalPipes(
+    // ! For DTOs
+    new ValidationPipe({
+      whitelist: true, // ! To Prevent Random Arguments
+    }),
+  );
   await app.listen(3000);
 }
 bootstrap();
