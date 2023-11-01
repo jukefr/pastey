@@ -29,5 +29,6 @@ model Paste {
 
   title       String
   description String?
+  language    String
   content     String
 }

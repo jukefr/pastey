@@ -18,6 +18,7 @@ CREATE TABLE "Paste" (
     "updatedAt" TIMESTAMP(3) NOT NULL,
     "title" TEXT NOT NULL,
     "description" TEXT,
+    "language" TEXT NOT NULL,
     "content" TEXT NOT NULL,
 
     CONSTRAINT "Paste_pkey" PRIMARY KEY ("id")
