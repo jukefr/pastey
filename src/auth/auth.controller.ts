@@ -6,8 +6,12 @@ export class AuthController {
   constructor(private authService: AuthService) {}
 
   @Post('signup')
-  public signup() {}
+  public signup() {
+    return this.authService.signup();
+  }
 
   @Post('login')
-  public login() {}
+  public login() {
+    return this.authService.login();
+  }
 }
