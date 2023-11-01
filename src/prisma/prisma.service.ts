@@ -14,4 +14,8 @@ export class PrismaService extends PrismaClient {
       },
     });
   }
+
+  public cleanDb() {
+    return this.$transaction([this.paste.deleteMany(), this.user.deleteMany()]);
+  }
 }
