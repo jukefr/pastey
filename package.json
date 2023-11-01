@@ -6,6 +6,10 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
+    "db:dev:migrate": "prisma migrate deploy",
+    "db:dev:destroy": "docker-compose rm --force --stop -v dev-db",
+    "db:dev:create": "docker-compose up --detach dev-db && sleep 1 && npm run db:dev:migrate",
+    "db:dev:recreate": "npm run db:dev:destroy && npm run db:dev:create",
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
