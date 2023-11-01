@@ -10,6 +10,7 @@ async function bootstrap() {
       whitelist: true, // ! To Prevent Random Arguments
     }),
   );
+  app.enableCors();
   await app.listen(3000);
 }
 bootstrap();
