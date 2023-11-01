@@ -6,22 +6,32 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "db:dev:migrate": "prisma migrate deploy",
-    "db:dev:destroy": "docker-compose rm --force --stop -v dev-db",
-    "db:dev:create": "docker-compose up --detach dev-db && sleep 1 && npm run db:dev:migrate",
-    "db:dev:recreate": "npm run db:dev:destroy && npm run db:dev:create",
+    "db:migrate": "prisma migrate deploy",
+
+    "db:dev:destroy": "dotenv -e .env.development -- docker-compose rm --force --stop -v dev-db",
+    "db:dev:create": "dotenv -e .env.development -- docker-compose up --detach dev-db && sleep 1 && dotenv -e .env.development -- npm run db:migrate",
+    "db:dev:recreate": "dotenv -e .env.development -- npm run db:dev:destroy && dotenv -e .env.development -- npm run db:dev:create",
+
+    "db:test:destroy": "dotenv -e .env.test -- docker-compose rm --force --stop -v test-db",
+    "db:test:create": "dotenv -e .env.test -- docker-compose up --detach test-db && sleep 1 && dotenv -e .env.test -- npm run db:migrate",
+    "db:test:recreate": "dotenv -e .env.test -- npm run db:test:destroy && dotenv -e .env.test -- npm run db:test:create",
+
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+
     "start": "nest start",
-    "start:dev": "nest start --watch",
-    "start:debug": "nest start --debug --watch",
+    "start:dev": "dotenv -e .env.development -- nest start --watch",
+    "start:debug": "dotenv -e .env.development -- nest start --debug --watch",
     "start:prod": "node dist/main",
+
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
-    "test": "jest",
-    "test:watch": "jest --watch",
-    "test:cov": "jest --coverage",
-    "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --watch --no-cache --config ./test/jest-e2e.json"
+
+    "test": "dotenv -e .env.test -- jest",
+    "test:watch": "dotenv -e .env.test -- jest --watch",
+    "test:cov": "dotenv -e .env.test -- jest --coverage",
+    "test:debug": "dotenv -e .env.test -- node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
+    "pretest:e2e": "npm run db:test:recreate",
+    "test:e2e": "dotenv -e .env.test -- jest --watch --no-cache --config ./test/jest-e2e.json"
   },
   "dependencies": {
     "@nestjs/common": "^10.0.0",
@@ -50,6 +60,7 @@
     "@types/supertest": "^2.0.12",
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
+    "dotenv-cli": "^7.3.0",
     "eslint": "^8.42.0",
     "eslint-config-prettier": "^9.0.0",
     "eslint-plugin-prettier": "^5.0.0",
