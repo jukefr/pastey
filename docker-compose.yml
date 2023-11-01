@@ -10,5 +10,16 @@ services:
       - POSTGRES_DB=nest
     networks:
       - dev
+  test-db:
+    image: postgres:13
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=nest
+    networks:
+      - test
 networks:
   dev:
+  test:
