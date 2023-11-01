@@ -1,7 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import { ForbiddenException, Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { AuthDto } from './dto';
 import * as argon from 'argon2';
+import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library';
 
 @Injectable()
 export class AuthService {
@@ -11,17 +12,28 @@ export class AuthService {
     // generate password hash
     const hash = await argon.hash(dto.password);
 
-    // save the user in db
-    const user = await this.prisma.user.create({
-      data: {
-        email: dto.email,
-        hash: hash,
-      },
-    });
+    try {
+      // save the user in db
+      const user = await this.prisma.user.create({
+        data: {
+          email: dto.email,
+          hash: hash,
+        },
+      });
 
-    delete user.hash; // ! TODO: remove later
+      delete user.hash; // ! TODO: remove later
 
-    return user;
+      return user;
+    } catch (err) {
+      // ! Handle duplicate email
+      if (
+        err instanceof PrismaClientKnownRequestError &&
+        err.code === 'P2002'
+      ) {
+        throw new ForbiddenException('Email already in use.');
+      }
+      throw err;
+    }
   }
 
   public login() {}
