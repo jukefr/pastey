@@ -1,0 +1,30 @@
+### Create a paste
+POST http://localhost:3000/pastes
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiZGV2ZWxvcG1lbnRAZXhhbXBsZS5jb20iLCJpYXQiOjE2OTg4Njc5NzksImV4cCI6MTY5ODg2ODg3OX0.dWJpTPNVIRvyfMZimRQtXz2DuKhFJM37P8TkE1NxeGw
+Content-Type: application/json
+
+{
+  "title": "Hello World",
+  "description": "Description text",
+  "language": "html",
+  "content": "<h1>Hello world!</h1>"
+}
+
+### Get a paste
+GET http://localhost:3000/pastes/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiZGV2ZWxvcG1lbnRAZXhhbXBsZS5jb20iLCJpYXQiOjE2OTg4Njc5NzksImV4cCI6MTY5ODg2ODg3OX0.dWJpTPNVIRvyfMZimRQtXz2DuKhFJM37P8TkE1NxeGw
+
+### Edit a paste
+
+PATCH http://localhost:3000/pastes/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiZGV2ZWxvcG1lbnRAZXhhbXBsZS5jb20iLCJpYXQiOjE2OTg4Njc5NzksImV4cCI6MTY5ODg2ODg3OX0.dWJpTPNVIRvyfMZimRQtXz2DuKhFJM37P8TkE1NxeGw
+Content-Type: application/json
+
+{
+  "content": "<h1>I'm edited!</h1>"
+}
+
+### Delete a paste
+
+DELETE http://localhost:3000/pastes/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiZGV2ZWxvcG1lbnRAZXhhbXBsZS5jb20iLCJpYXQiOjE2OTg4Njc5NzksImV4cCI6MTY5ODg2ODg3OX0.dWJpTPNVIRvyfMZimRQtXz2DuKhFJM37P8TkE1NxeGw
