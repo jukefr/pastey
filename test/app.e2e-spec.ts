@@ -4,6 +4,7 @@ import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { PrismaService } from '../src/prisma/prisma.service';
 import * as pactum from 'pactum';
 import { AuthDto } from '../src/auth/dto';
+import { EditUserDto } from '../src/user/dto';
 
 describe('App e2e', () => {
   let app: INestApplication;
@@ -34,19 +35,19 @@ describe('App e2e', () => {
     await app.close();
   });
 
-  describe('Auth', () => {
-    const dto: AuthDto = {
-      email: 'testing@example.com',
-      password: '123456',
-    };
+  const userDto: AuthDto = {
+    email: 'testing@example.com',
+    password: '123456',
+  };
 
+  describe('Auth', () => {
     describe('Signup', () => {
       it('should throw if email empty', () => {
         return pactum
           .spec()
           .post('/auth/signup')
           .withBody({
-            password: dto.password,
+            password: userDto.password,
           })
           .expectStatus(400);
       });
@@ -55,7 +56,7 @@ describe('App e2e', () => {
           .spec()
           .post('/auth/signup')
           .withBody({
-            email: dto.email,
+            email: userDto.email,
           })
           .expectStatus(400);
       });
@@ -70,14 +71,14 @@ describe('App e2e', () => {
         return pactum
           .spec()
           .post('/auth/signup')
-          .withBody(dto)
+          .withBody(userDto)
           .expectStatus(201);
       });
       it('should throw if email already in use', () => {
         return pactum
           .spec()
           .post('/auth/signup')
-          .withBody(dto)
+          .withBody(userDto)
           .expectStatus(403);
       });
     });
@@ -88,7 +89,7 @@ describe('App e2e', () => {
           .spec()
           .post('/auth/login')
           .withBody({
-            password: dto.password,
+            password: userDto.password,
           })
           .expectStatus(400);
       });
@@ -97,7 +98,7 @@ describe('App e2e', () => {
           .spec()
           .post('/auth/login')
           .withBody({
-            email: dto.email,
+            email: userDto.email,
           })
           .expectStatus(400);
       });
@@ -108,7 +109,7 @@ describe('App e2e', () => {
         return pactum
           .spec()
           .post('/auth/login')
-          .withBody(dto)
+          .withBody(userDto)
           .expectStatus(200)
           .stores('access_token', 'access_token');
       });
@@ -130,7 +131,58 @@ describe('App e2e', () => {
         return pactum.spec().get('/users/me').expectStatus(401);
       });
     });
-    describe('Edit User', () => {});
+    describe('Edit User', () => {
+      const userEditedDto: EditUserDto = {
+        email: 'edited@example.com',
+        firstName: 'Jane',
+        lastName: 'Doe',
+      };
+      it('should edit current user', () => {
+        return pactum
+          .spec()
+          .patch('/users')
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .withBody(userEditedDto)
+          .expectStatus(200)
+          .expectBodyContains(userEditedDto.email)
+          .expectBodyContains(userEditedDto.firstName)
+          .expectBodyContains(userEditedDto.lastName);
+      });
+      it('should throw unauthorized with new email on request', () => {
+        return pactum
+          .spec()
+          .get('/users/me')
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .expectStatus(401);
+      });
+      it('should be able to login again', () => {
+        return pactum
+          .spec()
+          .post('/auth/login')
+          .withBody({
+            email: userEditedDto.email,
+            password: userDto.password,
+          })
+          .expectStatus(200)
+          .stores('access_token', 'access_token');
+      });
+      it('should throw on edit current user with bad body', () => {
+        return pactum
+          .spec()
+          .patch('/users')
+          .withHeaders({
+            Authorization: 'Bearer $S{access_token}',
+          })
+          .withBody({
+            email: 123,
+          })
+          .expectStatus(400);
+      });
+    });
   });
   describe('Pastes', () => {
     describe('Create Paste', () => {});
