@@ -3,7 +3,8 @@ POST http://localhost:3000/auth/signup
 Content-Type: application/json
 
 {
-  
+  "email": "development@example.com",
+  "password": "123456"
 }
 
 ### Login
