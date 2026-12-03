@@ -1,5 +1,6 @@
-# [pastey](https://codeberg.org/juke/pastey)
-a paste service made with NestJS and Prisma
+# pastey
+
+Backend API for a code and text paste service built with NestJS, Prisma, and PostgreSQL. Pairs with the [pastey-front](https://github.com/jukefr/pastey-front) Next.js frontend.
 
 ![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
@@ -7,45 +8,40 @@ a paste service made with NestJS and Prisma
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square)](https://github.com/jukefr/pastey/blob/main/LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/cmoswipe)
 
-### Deployment
-Available on https://pastey.paas.juke.fr/
+## What it does
 
-A quick frontend demo is available here https://codeberg.org/juke/pastey-front
+- User signup and JWT authentication (`src/auth/`, `src/user/`).
+- Create, read, update, and delete pastes with title, optional description, syntax language, and content (`src/paste/`).
+- PostgreSQL persistence managed through Prisma migrations (`prisma/schema.prisma`).
 
-### Usage
-Not really any docs yet, check out `test/app.e2e-spec.ts` and `requests.http` files.
+## API routes
 
-### Prisma
-```bash
-$ npx prisma migrate dev # Generates the migration
-# Also applies a 
-# $ prisma generate
-# which will create the corresponding type annotations for our schema to use in TS
-```
+- `POST /auth/signup`, `POST /auth/signin`
+- `GET /users/me` (JWT required)
+- `GET /pastes/:id`
+- `POST /pastes`, `PATCH /pastes/:id`, `DELETE /pastes/:id` (JWT required)
 
-```bash
-$ npx prisma studio # Explore the database on http://localhost:5555
-```
+See `test/app.e2e-spec.ts` for full request and response payloads.
 
-```bash
-$ npm run db:dev:recreate # Recreate db and apply migrations
-```
+## Run locally
 
-## Development
-
-To clone the repository locally:
+Requires Node.js and Docker (for PostgreSQL).
 
 ```bash
-$ git clone https://codeberg.org/juke/pastey.git
+git clone https://github.com/jukefr/pastey.git
+cd pastey
+npm install
+npm run db:dev:create
+npm run start:dev
 ```
 
-## Contributing
+## Tests
 
-Feel free to contact via the email bellow with a patch or anything.
+```bash
+npm run db:test:create
+npm run test:e2e
+```
 
-### Issues
-Open new issues by mailing [issues+pastey@juke.fr](mailto:issues+pastey@juke.fr)
+## License
 
----
-beep boop
-
+AGPL-3.0-or-later. See [LICENSE](./LICENSE).
